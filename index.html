@@ -1,0 +1,1916 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeMark — QR & Barcode Studio</title>
+  <style>
+:root{--bg:#10191f;--panel:#172127;--input:#1e2931;--border:#344149;--text:#e8eef2;--muted:#9aa8b1;--teal:#2dd4bf;--stage:#111b21;--shadow:0 18px 45px rgba(0,0,0,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.topbar{max-width:1480px;margin:auto;padding:22px 34px;display:flex;justify-content:space-between;align-items:center}.brand{display:flex;align-items:baseline;gap:12px}.brand span{font:700 37px Georgia,serif;letter-spacing:-2px}.brand small{color:var(--muted);font-weight:600}.header-actions{display:flex;align-items:center;gap:12px}.format-pill,.theme-btn{border:1px solid var(--border);border-radius:30px;padding:9px 15px;color:var(--text);background:transparent;font-size:12px;font-weight:700}.format-pill i{display:inline-block;width:8px;height:8px;background:var(--teal);border-radius:50%;margin-right:7px}.theme-btn{cursor:pointer}
+.workspace{max-width:1480px;margin:10px auto 42px;padding:0 34px;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:20px;align-items:start}.panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:24px;box-shadow:var(--shadow)}h2{font-size:16px;margin:0 0 5px;font-weight:750}.section-heading p,.preview-heading p{color:var(--muted);font-size:13px;margin:0 0 17px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--input);padding:4px;border-radius:13px;margin:16px 0 17px;gap:3px}.tab{border:0;border-radius:10px;background:transparent;color:var(--muted);padding:13px 8px;font-weight:750;cursor:pointer}.tab.active{background:#26333a;color:var(--text);box-shadow:0 3px 10px #0002}
+label{display:block;font-size:12px;font-weight:750;color:#cbd5db;margin:13px 0 6px}input:not([type=checkbox]):not([type=color]),textarea,select{width:100%;background:var(--input);border:1px solid var(--border);border-radius:11px;color:var(--text);padding:12px 14px;font:inherit;outline:none}textarea{min-height:105px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--teal)}select{cursor:pointer}input[type=number],input[type=text]{font-variant-numeric:tabular-nums}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.color-grid{margin-top:13px}.color-field{border:1px solid var(--border);background:var(--input);border-radius:11px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;margin:0;min-height:53px}.color-field span{font-size:12px}.color-field input{width:38px;height:32px;border:0;background:transparent;padding:0;cursor:pointer}.check-row{display:flex;align-items:center;gap:9px;margin:13px 0 3px;font-size:12px}.check-row input{accent-color:var(--teal);width:16px;height:16px}.hint{color:var(--muted);font-size:11px;margin:8px 0 0}.formula{margin-top:12px;padding:12px;border:1px dashed var(--border);border-radius:10px;color:var(--teal);font:12px ui-monospace,monospace;overflow-wrap:anywhere}.actions{display:flex;gap:10px;margin-top:18px}.primary,.secondary,.download-btn{border-radius:12px;padding:13px 19px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.primary{background:var(--teal);color:#062b28;border:1px solid var(--teal)}.secondary,.download-btn{background:var(--input);color:var(--text);border:1px solid var(--border)}button:disabled{opacity:.45;cursor:not-allowed}.downloads{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.download-btn{font-size:12px;padding:12px 7px}.status{min-height:18px;margin-top:10px;color:var(--muted);font-size:12px}.status.error{color:#ff8585}.preview-heading{display:flex;justify-content:space-between;align-items:flex-start}.preview-heading #codeCount{font-size:11px;color:var(--muted);padding-top:3px}.preview-stage{height:340px;border:1px dashed #3b4a52;border-radius:16px;background:var(--stage);display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden}.preview-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}.empty-state{color:var(--muted);font-size:13px;text-align:center}.encoded-block{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:15px}.encoded-block span{grid-column:1/-1;color:var(--muted);font-size:11px}.encoded-block code{font-size:12px;overflow-wrap:anywhere;color:var(--text);background:var(--input);padding:10px;border-radius:8px}.copy-btn{background:var(--input);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:0 12px;cursor:pointer}.hidden,[hidden]{display:none!important}
+body.light{--bg:#eef3f5;--panel:#fff;--input:#f3f6f7;--border:#d5dfe3;--text:#18242b;--muted:#65747d;--stage:#f7fafb;--shadow:0 12px 35px rgba(22,40,50,.07)}body.light .tab.active{background:#e3ecef}body.light .color-field{background:var(--input)}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.preview-stage{height:300px}}@media(max-width:560px){.topbar{padding:18px 16px;align-items:flex-start}.brand{display:block}.brand span{display:block;font-size:32px}.brand small{font-size:11px}.format-pill{display:none}.workspace{padding:0 12px;margin-top:0}.panel{padding:17px}.tabs{grid-template-columns:1fr}.tab{padding:10px}.field-grid{gap:8px}.downloads{grid-template-columns:1fr}.preview-stage{height:250px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span>CodeMark</span><small>QR & barcode studio</small></div>
+    <div class="header-actions"><span class="format-pill"><i></i> PNG · SVG · PDF</span><button id="themeToggle" class="theme-btn" type="button">☼ Light</button></div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel editor">
+      <div class="section-heading"><div><h2>Create codes</h2><p>Generate QR codes or industry barcodes directly in your browser, then download as PNG, SVG, or PDF.</p></div></div>
+      <nav class="tabs" aria-label="Generation mode">
+        <button class="tab active" type="button" data-mode="qr">QR Code</button>
+        <button class="tab" type="button" data-mode="barcode">Barcode</button>
+        <button class="tab" type="button" data-mode="sku">Generate from SKU</button>
+      </nav>
+
+      <form id="generatorForm">
+        <div class="mode-panel" data-panel="qr">
+          <label for="qrData">Data</label>
+          <textarea id="qrData" placeholder="Enter text, URL, or other QR data"></textarea>
+          <div class="field-grid">
+            <div><label for="qrError">Error correction</label><select id="qrError"><option value="M">Medium</option><option value="L">Low</option><option value="Q">Quartile</option><option value="H">High</option></select></div>
+            <div><label for="qrSize">QR size</label><input id="qrSize" type="number" min="2" max="20" value="8"></div>
+          </div>
+        </div>
+
+        <div class="mode-panel hidden" data-panel="barcode">
+          <label for="barcodeData">Data</label>
+          <textarea id="barcodeData" placeholder="Enter the value to encode"></textarea>
+          <label for="barcodeType">Barcode type</label>
+          <select id="barcodeType">
+            <option value="CODE128">CODE128 — general purpose</option>
+            <option value="CODE39">CODE39 — alphanumeric</option>
+            <option value="EAN13">EAN-13 — retail (12–13 digits)</option>
+            <option value="EAN8">EAN-8 — short retail (7–8 digits)</option>
+            <option value="UPCA">UPC-A — North America (11–12 digits)</option>
+            <option value="UPCE">UPC-E — compact UPC (6–8 digits)</option>
+            <option value="ITF14">ITF-14 — shipping cartons (13–14 digits)</option>
+            <option value="ITF">ITF — interleaved 2 of 5 (even digits)</option>
+            <option value="MSI">MSI — inventory</option>
+            <option value="PHARMA">Pharmacode — pharma packaging</option>
+            <option value="CODABAR">Codabar — libraries / blood banks</option>
+          </select>
+        </div>
+
+        <div class="mode-panel hidden" data-panel="sku">
+          <label for="skuInput">SKU code</label>
+          <input id="skuInput" type="text" maxlength="30" inputmode="numeric" placeholder="e.g. 42420039844291">
+          <div id="skuTypeWrap">
+            <label for="skuType">SKU type</label>
+            <select id="skuType"><option value="">Select SKU type</option><option value="A">A</option><option value="B">B</option></select>
+          </div>
+          <div class="field-grid">
+            <div><label for="dateCode">Date (DDMM)</label><input id="dateCode" type="text" maxlength="4" inputmode="numeric"></div>
+            <div><label for="serial">Serial number (7 digits)</label><input id="serial" type="text" maxlength="7" inputmode="numeric" value="0000001"></div>
+          </div>
+          <label for="skuBarcodeType">Output barcode type</label>
+          <select id="skuBarcodeType">
+            <option value="CODE128">CODE128 — general purpose</option>
+            <option value="CODE39">CODE39 — alphanumeric</option>
+            <option value="ITF">ITF — interleaved 2 of 5</option>
+            <option value="MSI">MSI — inventory</option>
+          </select>
+          <p class="hint">Processing: remove the first four SKU digits, apply the selected SKU rule, then append date and serial.</p>
+          <div class="formula" id="skuFormula">Final value will appear after generation.</div>
+        </div>
+
+        <div class="mode-panel common-settings">
+          <div id="barcodeDimensions" class="field-grid">
+            <div><label for="barWidth">Bar width / scale</label><input id="barWidth" type="number" min="0.5" max="5" step="0.1" value="4"></div>
+            <div><label for="barHeight">Bar height</label><input id="barHeight" type="number" min="10" max="500" value="80"></div>
+          </div>
+          <div class="field-grid color-grid">
+            <label class="color-field"><span>Foreground</span><input id="foreground" type="color" value="#172127"></label>
+            <label class="color-field"><span>Background</span><input id="background" type="color" value="#FFFFFF"></label>
+          </div>
+          <label id="showTextRow" class="check-row"><input id="showText" type="checkbox" checked><span>Show human-readable text under barcode</span></label>
+        </div>
+
+        <div class="actions"><button class="primary" type="submit" id="generateBtn">Generate</button><button class="secondary" type="reset" id="clearBtn">Clear</button></div>
+      </form>
+      <div class="downloads" id="downloads" hidden>
+        <a id="pngDownload" class="download-btn">Download PNG</a>
+        <a id="svgDownload" class="download-btn">Download SVG</a>
+        <a id="pdfDownload" class="download-btn">Download PDF</a>
+      </div>
+      <div id="status" class="status" role="status"></div>
+    </section>
+
+    <section class="panel preview-panel">
+      <div class="preview-heading"><div><h2>Preview</h2><p>Codes render here ready to scan or export. Nothing is saved.</p></div><span id="codeCount">0 codes</span></div>
+      <div class="preview-stage" id="previewStage"><div class="empty-state">Your generated code will appear here.</div></div>
+      <div class="encoded-block"><span>Encoded data</span><code id="encodedValue">—</code><button id="copyValue" class="copy-btn" type="button" disabled>Copy</button></div>
+      <p class="hint">Supports QR plus CODE128, CODE39, EAN, UPC, ITF, MSI, Pharmacode, and Codabar.</p>
+    </section>
+  </main>
+  <script>
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) {
+    module.exports = factory();
+  } else {
+    root.CodeMarkQR = factory();
+  }
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+
+  const EC_LEVELS = { L: 1, M: 0, Q: 3, H: 2 };
+  const EC_TABLE_OFFSET = { L: 0, M: 1, Q: 2, H: 3 };
+
+  const RS_BLOCK_TABLE = [
+    [1,26,19],[1,26,16],[1,26,13],[1,26,9],
+    [1,44,34],[1,44,28],[1,44,22],[1,44,16],
+    [1,70,55],[1,70,44],[2,35,17],[2,35,13],
+    [1,100,80],[2,50,32],[2,50,24],[4,25,9],
+    [1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],
+    [2,86,68],[4,43,27],[4,43,19],[4,43,15],
+    [2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],
+    [2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],
+    [2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],
+    [2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],
+    [4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],
+    [2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],
+    [4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],
+    [3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],
+    [5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],
+    [5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],
+    [1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],
+    [5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],
+    [3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],
+    [3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],
+    [4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],
+    [2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],
+    [4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],
+    [6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],
+    [8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],
+    [10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],
+    [8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],
+    [3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],
+    [7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],
+    [5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],
+    [13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],
+    [17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],
+    [17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],
+    [13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],
+    [12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],
+    [6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],
+    [17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],
+    [4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],
+    [20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],
+    [19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]
+  ];
+
+  const PATTERN_POSITION_TABLE = [
+    [],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],
+    [6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],
+    [6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],
+    [6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],
+    [6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],
+    [6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],
+    [6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]
+  ];
+
+  const EXP_TABLE = new Array(256);
+  const LOG_TABLE = new Array(256);
+  for (let i = 0; i < 8; i++) EXP_TABLE[i] = 1 << i;
+  for (let i = 8; i < 256; i++) {
+    EXP_TABLE[i] = EXP_TABLE[i - 4] ^ EXP_TABLE[i - 5] ^ EXP_TABLE[i - 6] ^ EXP_TABLE[i - 8];
+  }
+  for (let i = 0; i < 255; i++) LOG_TABLE[EXP_TABLE[i]] = i;
+
+  function glog(n) {
+    if (n < 1) throw new Error("glog(" + n + ")");
+    return LOG_TABLE[n];
+  }
+
+  function gexp(n) {
+    while (n < 0) n += 255;
+    while (n >= 256) n -= 255;
+    return EXP_TABLE[n];
+  }
+
+  class Polynomial {
+    constructor(nums, shift) {
+      let offset = 0;
+      while (offset < nums.length && nums[offset] === 0) offset++;
+      this.num = new Array(nums.length - offset + shift);
+      for (let i = 0; i < nums.length - offset; i++) this.num[i] = nums[i + offset];
+      for (let i = nums.length - offset; i < this.num.length; i++) this.num[i] = 0;
+    }
+    get(i) { return this.num[i]; }
+    get length() { return this.num.length; }
+    multiply(e) {
+      const num = new Array(this.length + e.length - 1).fill(0);
+      for (let i = 0; i < this.length; i++) {
+        for (let j = 0; j < e.length; j++) {
+          num[i + j] ^= gexp(glog(this.get(i)) + glog(e.get(j)));
+        }
+      }
+      return new Polynomial(num, 0);
+    }
+    mod(e) {
+      if (this.length - e.length < 0) return this;
+      const ratio = glog(this.get(0)) - glog(e.get(0));
+      const num = this.num.slice();
+      for (let i = 0; i < e.length; i++) {
+        num[i] ^= gexp(glog(e.get(i)) + ratio);
+      }
+      return new Polynomial(num, 0).mod(e);
+    }
+  }
+
+  const EC_POLY_CACHE = {};
+  function getErrorCorrectPolynomial(ecLength) {
+    if (EC_POLY_CACHE[ecLength]) return EC_POLY_CACHE[ecLength];
+    let a = new Polynomial([1], 0);
+    for (let i = 0; i < ecLength; i++) {
+      a = a.multiply(new Polynomial([1, gexp(i)], 0));
+    }
+    EC_POLY_CACHE[ecLength] = a;
+    return a;
+  }
+
+  function getRSBlocks(version, level) {
+    const spec = RS_BLOCK_TABLE[(version - 1) * 4 + EC_TABLE_OFFSET[level]];
+    const list = [];
+    for (let i = 0; i < spec.length; i += 3) {
+      const count = spec[i];
+      const totalCount = spec[i + 1];
+      const dataCount = spec[i + 2];
+      for (let j = 0; j < count; j++) {
+        list.push({ totalCount, dataCount });
+      }
+    }
+    return list;
+  }
+
+  function getBCHDigit(data) {
+    let digit = 0;
+    while (data !== 0) {
+      digit++;
+      data >>>= 1;
+    }
+    return digit;
+  }
+
+  function getBCHTypeInfo(data) {
+    const G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | 1;
+    const G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+    let d = data << 10;
+    while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+      d ^= G15 << (getBCHDigit(d) - getBCHDigit(G15));
+    }
+    return ((data << 10) | d) ^ G15_MASK;
+  }
+
+  function getBCHTypeNumber(data) {
+    const G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | 1;
+    let d = data << 12;
+    while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+      d ^= G18 << (getBCHDigit(d) - getBCHDigit(G18));
+    }
+    return (data << 12) | d;
+  }
+
+  function getMaskFn(pattern) {
+    switch (pattern) {
+      case 0: return (i, j) => (i + j) % 2 === 0;
+      case 1: return (i) => i % 2 === 0;
+      case 2: return (_, j) => j % 3 === 0;
+      case 3: return (i, j) => (i + j) % 3 === 0;
+      case 4: return (i, j) => (Math.floor(i / 2) + Math.floor(j / 3)) % 2 === 0;
+      case 5: return (i, j) => ((i * j) % 2) + ((i * j) % 3) === 0;
+      case 6: return (i, j) => (((i * j) % 2) + ((i * j) % 3)) % 2 === 0;
+      case 7: return (i, j) => (((i * j) % 3) + ((i + j) % 2)) % 2 === 0;
+      default: throw new Error("Invalid mask pattern");
+    }
+  }
+
+  function utf8Bytes(str) {
+    if (typeof TextEncoder !== "undefined") {
+      return Array.from(new TextEncoder().encode(str));
+    }
+    const bytes = [];
+    for (let i = 0; i < str.length; i++) {
+      let code = str.charCodeAt(i);
+      if (code < 0x80) {
+        bytes.push(code);
+      } else if (code < 0x800) {
+        bytes.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+      } else if (code >= 0xd800 && code <= 0xdbff && i + 1 < str.length) {
+        const next = str.charCodeAt(++i);
+        code = 0x10000 + ((code - 0xd800) << 10) + (next - 0xdc00);
+        bytes.push(
+          0xf0 | (code >> 18),
+          0x80 | ((code >> 12) & 0x3f),
+          0x80 | ((code >> 6) & 0x3f),
+          0x80 | (code & 0x3f)
+        );
+      } else {
+        bytes.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+      }
+    }
+    return bytes;
+  }
+
+  function chooseVersion(byteLen, level) {
+    for (let version = 1; version <= 40; version++) {
+      const blocks = getRSBlocks(version, level);
+      let capacityBytes = 0;
+      for (const b of blocks) capacityBytes += b.dataCount;
+      const lengthBits = version < 10 ? 8 : 16;
+      const requiredBits = 4 + lengthBits + byteLen * 8;
+      if (requiredBits <= capacityBytes * 8) return version;
+    }
+    throw new Error("code length overflow");
+  }
+
+  function createData(version, level, bytes) {
+    const rsBlocks = getRSBlocks(version, level);
+    const buffer = [];
+    let bitLen = 0;
+
+    function put(num, len) {
+      for (let i = 0; i < len; i++) {
+        const bit = ((num >>> (len - i - 1)) & 1) === 1;
+        const idx = Math.floor(bitLen / 8);
+        if (buffer.length <= idx) buffer.push(0);
+        if (bit) buffer[idx] |= 0x80 >>> (bitLen % 8);
+        bitLen++;
+      }
+    }
+
+    // 8-bit byte mode indicator: 0100
+    put(4, 4);
+    put(bytes.length, version < 10 ? 8 : 16);
+    for (const b of bytes) put(b, 8);
+
+    let totalDataCount = 0;
+    for (const b of rsBlocks) totalDataCount += b.dataCount;
+    if (bitLen > totalDataCount * 8) throw new Error("code length overflow");
+
+    if (bitLen + 4 <= totalDataCount * 8) put(0, 4);
+    while (bitLen % 8 !== 0) put(0, 1);
+
+    let padToggle = true;
+    while (buffer.length < totalDataCount) {
+      put(padToggle ? 0xec : 0x11, 8);
+      padToggle = !padToggle;
+    }
+
+    let offset = 0;
+    let maxDc = 0;
+    let maxEc = 0;
+    const dcdata = [];
+    const ecdata = [];
+
+    for (const block of rsBlocks) {
+      const dcCount = block.dataCount;
+      const ecCount = block.totalCount - dcCount;
+      if (dcCount > maxDc) maxDc = dcCount;
+      if (ecCount > maxEc) maxEc = ecCount;
+
+      const dc = buffer.slice(offset, offset + dcCount);
+      offset += dcCount;
+      dcdata.push(dc);
+
+      const rsPoly = getErrorCorrectPolynomial(ecCount);
+      const rawPoly = new Polynomial(dc, rsPoly.length - 1);
+      const modPoly = rawPoly.mod(rsPoly);
+      const ec = new Array(rsPoly.length - 1).fill(0);
+      for (let i = 0; i < ec.length; i++) {
+        const modIndex = i + modPoly.length - ec.length;
+        ec[i] = modIndex >= 0 ? modPoly.get(modIndex) : 0;
+      }
+      ecdata.push(ec);
+    }
+
+    const totalCodeCount = rsBlocks.reduce((acc, b) => acc + b.totalCount, 0);
+    const out = new Array(totalCodeCount);
+    let idx = 0;
+    for (let i = 0; i < maxDc; i++) {
+      for (let r = 0; r < rsBlocks.length; r++) {
+        if (i < dcdata[r].length) out[idx++] = dcdata[r][i];
+      }
+    }
+    for (let i = 0; i < maxEc; i++) {
+      for (let r = 0; r < rsBlocks.length; r++) {
+        if (i < ecdata[r].length) out[idx++] = ecdata[r][i];
+      }
+    }
+    return out;
+  }
+
+  function buildMatrix(version, level, data, maskPattern, test) {
+    const count = version * 4 + 17;
+    const modules = Array.from({ length: count }, () => new Array(count).fill(null));
+
+    function setupFinder(row, col) {
+      for (let r = -1; r <= 7; r++) {
+        if (row + r <= -1 || count <= row + r) continue;
+        for (let c = -1; c <= 7; c++) {
+          if (col + c <= -1 || count <= col + c) continue;
+          const dark =
+            (0 <= r && r <= 6 && (c === 0 || c === 6)) ||
+            (0 <= c && c <= 6 && (r === 0 || r === 6)) ||
+            (2 <= r && r <= 4 && 2 <= c && c <= 4);
+          modules[row + r][col + c] = dark;
+        }
+      }
+    }
+
+    setupFinder(0, 0);
+    setupFinder(count - 7, 0);
+    setupFinder(0, count - 7);
+
+    // Alignment patterns
+    const pos = PATTERN_POSITION_TABLE[version - 1];
+    for (let i = 0; i < pos.length; i++) {
+      for (let j = 0; j < pos.length; j++) {
+        const row = pos[i];
+        const col = pos[j];
+        if (modules[row][col] !== null) continue;
+        for (let r = -2; r <= 2; r++) {
+          for (let c = -2; c <= 2; c++) {
+            modules[row + r][col + c] =
+              r === -2 || r === 2 || c === -2 || c === 2 || (r === 0 && c === 0);
+          }
+        }
+      }
+    }
+
+    // Timing patterns
+    for (let r = 8; r < count - 8; r++) {
+      if (modules[r][6] === null) modules[r][6] = r % 2 === 0;
+    }
+    for (let c = 8; c < count - 8; c++) {
+      if (modules[6][c] === null) modules[6][c] = c % 2 === 0;
+    }
+
+    // Format info
+    const bits = getBCHTypeInfo((EC_LEVELS[level] << 3) | maskPattern);
+    for (let i = 0; i < 15; i++) {
+      const mod = !test && ((bits >> i) & 1) === 1;
+      if (i < 6) modules[i][8] = mod;
+      else if (i < 8) modules[i + 1][8] = mod;
+      else modules[count - 15 + i][8] = mod;
+
+      if (i < 8) modules[8][count - i - 1] = mod;
+      else if (i < 9) modules[8][15 - i] = mod;
+      else modules[8][15 - i - 1] = mod;
+    }
+    modules[count - 8][8] = !test;
+
+    // Version info
+    if (version >= 7) {
+      const vbits = getBCHTypeNumber(version);
+      for (let i = 0; i < 18; i++) {
+        const mod = !test && ((vbits >> i) & 1) === 1;
+        modules[Math.floor(i / 3)][(i % 3) + count - 8 - 3] = mod;
+        modules[(i % 3) + count - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    }
+
+    // Map data
+    const maskFn = getMaskFn(maskPattern);
+    let inc = -1;
+    let row = count - 1;
+    let bitIndex = 7;
+    let byteIndex = 0;
+
+    for (let col = count - 1; col > 0; col -= 2) {
+      if (col === 6) col--;
+      while (true) {
+        for (let c = 0; c < 2; c++) {
+          if (modules[row][col - c] === null) {
+            let dark = false;
+            if (byteIndex < data.length) {
+              dark = ((data[byteIndex] >>> bitIndex) & 1) === 1;
+            }
+            if (maskFn(row, col - c)) dark = !dark;
+            modules[row][col - c] = dark;
+            bitIndex--;
+            if (bitIndex === -1) {
+              byteIndex++;
+              bitIndex = 7;
+            }
+          }
+        }
+        row += inc;
+        if (row < 0 || count <= row) {
+          row -= inc;
+          inc = -inc;
+          break;
+        }
+      }
+    }
+
+    return modules;
+  }
+
+  function penaltyScore(modules) {
+    const count = modules.length;
+    let lost = 0;
+
+    // Level 1: adjacent same-color runs
+    for (let row = 0; row < count; row++) {
+      for (let col = 0; col < count; col++) {
+        let same = 0;
+        const dark = modules[row][col];
+        for (let r = -1; r <= 1; r++) {
+          if (row + r < 0 || count <= row + r) continue;
+          for (let c = -1; c <= 1; c++) {
+            if (col + c < 0 || count <= col + c) continue;
+            if (r === 0 && c === 0) continue;
+            if (dark === modules[row + r][col + c]) same++;
+          }
+        }
+        if (same > 5) lost += 3 + same - 5;
+      }
+    }
+
+    // Level 2: 2x2 blocks
+    for (let row = 0; row < count - 1; row++) {
+      for (let col = 0; col < count - 1; col++) {
+        let d = 0;
+        if (modules[row][col]) d++;
+        if (modules[row + 1][col]) d++;
+        if (modules[row][col + 1]) d++;
+        if (modules[row + 1][col + 1]) d++;
+        if (d === 0 || d === 4) lost += 3;
+      }
+    }
+
+    // Level 3: finder-like patterns
+    for (let row = 0; row < count; row++) {
+      for (let col = 0; col < count - 6; col++) {
+        if (
+          modules[row][col] &&
+          !modules[row][col + 1] &&
+          modules[row][col + 2] &&
+          modules[row][col + 3] &&
+          modules[row][col + 4] &&
+          !modules[row][col + 5] &&
+          modules[row][col + 6]
+        ) {
+          lost += 40;
+        }
+      }
+    }
+    for (let col = 0; col < count; col++) {
+      for (let row = 0; row < count - 6; row++) {
+        if (
+          modules[row][col] &&
+          !modules[row + 1][col] &&
+          modules[row + 2][col] &&
+          modules[row + 3][col] &&
+          modules[row + 4][col] &&
+          !modules[row + 5][col] &&
+          modules[row + 6][col]
+        ) {
+          lost += 40;
+        }
+      }
+    }
+
+    // Level 4: dark ratio balance
+    let darkCount = 0;
+    for (let col = 0; col < count; col++) {
+      for (let row = 0; row < count; row++) {
+        if (modules[row][col]) darkCount++;
+      }
+    }
+    const ratio = Math.abs((100 * darkCount) / (count * count) - 50) / 5;
+    lost += Math.floor(ratio) * 10;
+    return lost;
+  }
+
+  function encode(text, errorCorrection) {
+    const level = String(errorCorrection || "M").toUpperCase();
+    if (!(level in EC_LEVELS)) {
+      throw new Error("Select a valid QR error-correction level.");
+    }
+    const bytes = utf8Bytes(String(text));
+    const version = chooseVersion(bytes.length, level);
+    const data = createData(version, level, bytes);
+
+    let bestMask = 0;
+    let bestLost = Infinity;
+    for (let mask = 0; mask < 8; mask++) {
+      const m = buildMatrix(version, level, data, mask, true);
+      const lost = penaltyScore(m);
+      if (lost < bestLost) {
+        bestLost = lost;
+        bestMask = mask;
+      }
+    }
+
+    const modules = buildMatrix(version, level, data, bestMask, false);
+    return { version, moduleCount: modules.length, modules };
+  }
+
+  return { encode };
+});
+  </script>
+  <script>
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) {
+    const qr = require("./qr-encoder.js");
+    module.exports = factory(qr);
+  } else {
+    root.CodeMarkEngine = factory(root.CodeMarkQR);
+  }
+})(typeof globalThis !== "undefined" ? globalThis : this, function (CodeMarkQR) {
+  "use strict";
+
+  class ValidationError extends Error {
+    constructor(message) {
+      super(message);
+      this.name = "ValidationError";
+    }
+  }
+
+  const BARCODE_TYPES = new Set([
+    "CODE128", "CODE39", "EAN13", "EAN8", "UPCA", "UPCE",
+    "ITF14", "ITF", "MSI", "PHARMA", "CODABAR"
+  ]);
+
+  const MAX_BARCODE_LENGTH = 80;
+
+  const DAYS_IN_MONTH = {
+    1: 31, 2: 29, 3: 31, 4: 30, 5: 31, 6: 30,
+    7: 31, 8: 31, 9: 30, 10: 31, 11: 30, 12: 31
+  };
+
+  // Standard 107 Code 128 patterns (widths of bar/space alternating, starting with bar).
+  const CODE128_PATTERNS = [
+    "212222","222122","222221","121223","121322","131222","122213","122312",
+    "132212","221213","221312","231212","112232","122132","122231","113222",
+    "123122","123221","223211","221132","221231","213212","223112","312131",
+    "311222","321122","321221","312212","322112","322211","212123","212321",
+    "232121","111323","131123","131321","112313","132113","132311","211313",
+    "231113","231311","112133","112331","132131","113123","113321","133121",
+    "313121","211331","231131","213113","213311","213131","311123","311321",
+    "331121","312113","312311","332111","314111","221411","431111","111224",
+    "111422","121124","121421","141122","141221","112214","112412","122114",
+    "122411","142112","142211","241211","221114","413111","241112","134111",
+    "111242","121142","121241","114212","124112","124211","411212","421112",
+    "421211","212141","214121","412121","111143","111341","131141","114113",
+    "114311","411113","411311","113141","114131","311141","411131","211412",
+    "211214","211232","2331112"
+  ];
+
+  const CODE39_PATTERNS = {
+    "0":"bsbSBsBsb","1":"BsbSbsbsB","2":"bsBSbsbsB","3":"BsBSbsbsb","4":"bsbSBsbsB",
+    "5":"BsbSBsbsb","6":"bsBSBsbsb","7":"bsbSbsBsB","8":"BsbSbsBsb","9":"bsBSbsBsb",
+    "A":"BsbsbSbsB","B":"bsBsbSbsB","C":"BsBsbSbsb","D":"bsbsBSbsB","E":"BsbsBSbsb",
+    "F":"bsBsBSbsb","G":"bsbsbSBsB","H":"BsbsbSBsb","I":"bsBsbSBsb","J":"bsbsBSBsb",
+    "K":"BsbsbsbSB","L":"bsBsbsbSB","M":"BsBsbsbSb","N":"bsbsBsbSB","O":"BsbsBsbSb",
+    "P":"bsBsBsbSb","Q":"bsbsbsBSB","R":"BsbsbsBSb","S":"bsBsbsBSb","T":"bsbsBsBSb",
+    "U":"BSbsbsbsB","V":"bSBsbsbsB","W":"BSBsbsbsb","X":"bSbsBsbsB","Y":"BSbsBsbsb",
+    "Z":"bSBsBsbsb","-":"bSbsbsBsB",".":"BSbsbsBsb"," ":"bSBsbsBsb","*":"bSbsBsBsb",
+    "$":"bSbSbSbsb","/":"bSbSbsbSb","+":"bSbsbSbSb","%":"bsbSbSbSb"
+  };
+
+  const L_PATTERNS = {
+    "0":"0001101","1":"0011001","2":"0010011","3":"0111101","4":"0100011",
+    "5":"0110001","6":"0101111","7":"0111011","8":"0110111","9":"0001011"
+  };
+  const G_PATTERNS = {
+    "0":"0100111","1":"0110011","2":"0011011","3":"0100001","4":"0011101",
+    "5":"0111001","6":"0000101","7":"0010001","8":"0001001","9":"0010111"
+  };
+  const R_PATTERNS = {
+    "0":"1110010","1":"1100110","2":"1101100","3":"1000010","4":"1011100",
+    "5":"1001110","6":"1010000","7":"1000100","8":"1001000","9":"1110100"
+  };
+  const EAN13_PARITY = [
+    "LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG",
+    "LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"
+  ];
+  const UPCE0_PARITY = [
+    "GGGLLL","GGLGLL","GGLLGL","GGLLLG","GLGGLL",
+    "GLLGGL","GLLLGG","GLGLGL","GLGLLG","GLLGLG"
+  ];
+
+  const ITF_WEIGHTS = {
+    "0":"nnWWn","1":"WnnnW","2":"nWnnW","3":"WWnnn","4":"nnWnW",
+    "5":"WnWnn","6":"nWWnn","7":"nnnWW","8":"WnnWn","9":"nWnWn"
+  };
+
+  const CODABAR_PATTERNS = {
+    "0":"bsbsbSB","1":"bsbsBSb","2":"bsbSbsB","3":"BSbsbsb","4":"bsBsbSb",
+    "5":"BsbsbSb","6":"bSbsbsB","7":"bSbsBsb","8":"bSBsbsb","9":"BsbSbsb",
+    "-":"bsbSBsb","$":"bsBSbsb",":":"BsbsBsB","/":"BsBsbsB",".":"BsBsBsb",
+    "+":"bsBsBsB","A":"bsBSbSb","B":"bSbSbsB","C":"bsbSbSB","D":"bsbSBSb"
+  };
+
+  function parseBool(value, defaultValue) {
+    if (value === undefined || value === null) return defaultValue;
+    if (typeof value === "boolean") return value;
+    if (typeof value === "number") return value !== 0;
+    if (typeof value === "string") {
+      const cleaned = value.trim().toLowerCase();
+      if (["true", "1", "yes", "on"].includes(cleaned)) return true;
+      if (["false", "0", "no", "off", ""].includes(cleaned)) return false;
+    }
+    return Boolean(value);
+  }
+
+  function calculateCheckDigit(gtinWithoutCheck) {
+    const str = String(gtinWithoutCheck);
+    let total = 0;
+    for (let i = 0; i < str.length; i++) {
+      const digit = Number(str[str.length - 1 - i]);
+      total += digit * (i % 2 === 0 ? 3 : 1);
+    }
+    return String((10 - (total % 10)) % 10);
+  }
+
+  function expandUpce(numberSystem, six) {
+    const [a, b, c, d, e, f] = six;
+    if ("012".includes(f)) return numberSystem + a + b + f + "0000" + c + d + e;
+    if (f === "3") return numberSystem + a + b + c + "00000" + d + e;
+    if (f === "4") return numberSystem + a + b + c + d + "00000" + e;
+    return numberSystem + a + b + c + d + e + "0000" + f;
+  }
+
+  function normalizeUpce(value) {
+    const str = String(value == null ? "" : value).trim();
+    if (!/^\d+$/.test(str)) {
+      throw new ValidationError("UPCE requires numeric input.");
+    }
+    let numberSystem;
+    let six;
+    let check;
+    if (str.length === 6) {
+      numberSystem = "0";
+      six = str;
+      check = calculateCheckDigit(expandUpce(numberSystem, six));
+    } else if (str.length === 7 || str.length === 8) {
+      numberSystem = str[0];
+      six = str.slice(1, 7);
+      if (numberSystem !== "0" && numberSystem !== "1") {
+        throw new ValidationError("UPC-E number system must be 0 or 1.");
+      }
+      const calculated = calculateCheckDigit(expandUpce(numberSystem, six));
+      if (str.length === 8 && str[7] !== calculated) {
+        throw new ValidationError("UPC-E check digit is invalid.");
+      }
+      check = calculated;
+    } else {
+      throw new ValidationError(
+        "UPC-E requires 6 digits, or 7–8 digits including number system and optional check digit."
+      );
+    }
+    return { numberSystem, six, check, full: numberSystem + six + check };
+  }
+
+  function cleanColor(value, defaultHex) {
+    const raw = String(value || defaultHex).trim().replace(/^#+/, "");
+    if (!/^[0-9a-fA-F]{6}$/.test(raw)) {
+      throw new ValidationError("Enter a valid six-digit hexadecimal colour.");
+    }
+    return raw.toUpperCase();
+  }
+
+  function validateDimensions(width, height) {
+    if (typeof width === "boolean" || typeof height === "boolean") {
+      throw new ValidationError("Bar width and height must be numeric.");
+    }
+    if (width === "" || height === "" || width === null || height === null) {
+      throw new ValidationError("Bar width and height must be numeric.");
+    }
+    const w = Number(width);
+    const h = Number(height);
+    if (!Number.isFinite(w) || !Number.isFinite(h)) {
+      throw new ValidationError("Bar width and height must be numeric.");
+    }
+    if (!(w >= 0.5 && w <= 5)) {
+      throw new ValidationError("Bar width must be between 0.5 and 5.");
+    }
+    if (!(h >= 10 && h <= 500)) {
+      throw new ValidationError("Bar height must be between 10 and 500.");
+    }
+    return { width: w, height: h };
+  }
+
+  function validateBarcode(data, kind) {
+    const type = String(kind || "").trim().toUpperCase();
+    if (!BARCODE_TYPES.has(type)) {
+      throw new ValidationError("Select a supported barcode type.");
+    }
+    const value = String(data == null ? "" : data).trim();
+    if (!value) {
+      throw new ValidationError("Enter data to encode.");
+    }
+    if (/[\r\n]/.test(value)) {
+      throw new ValidationError("Enter one code at a time. Remove line breaks.");
+    }
+    if (value.length > MAX_BARCODE_LENGTH) {
+      throw new ValidationError(
+        `Barcode value is too long (maximum ${MAX_BARCODE_LENGTH} characters).`
+      );
+    }
+    const digits = /^\d+$/.test(value);
+
+    if (type === "CODE128") {
+      for (let i = 0; i < value.length; i++) {
+        const code = value.charCodeAt(i);
+        if (code < 32 || code > 126) {
+          throw new ValidationError("CODE128 supports printable ASCII characters only.");
+        }
+      }
+      return value;
+    }
+
+    if (type === "CODE39") {
+      if (!/^[0-9A-Z .$/+%-]+$/.test(value)) {
+        throw new ValidationError(
+          "CODE39 supports uppercase letters, digits and its standard special characters."
+        );
+      }
+      return value;
+    }
+
+    if (["EAN13", "EAN8", "UPCA", "UPCE", "ITF14", "ITF", "MSI", "PHARMA"].includes(type) && !digits) {
+      throw new ValidationError(`${type} requires numeric input.`);
+    }
+
+    if (type === "EAN13") {
+      if (value.length !== 12 && value.length !== 13) {
+        throw new ValidationError("EAN-13 requires 12 data digits or 13 digits including the check digit.");
+      }
+      const expected = calculateCheckDigit(value.slice(0, 12));
+      if (value.length === 13 && value[12] !== expected) {
+        throw new ValidationError("EAN-13 check digit is invalid.");
+      }
+      return value.slice(0, 12) + expected;
+    }
+
+    if (type === "EAN8") {
+      if (value.length !== 7 && value.length !== 8) {
+        throw new ValidationError("EAN-8 requires 7 data digits or 8 digits including the check digit.");
+      }
+      const expected = calculateCheckDigit(value.slice(0, 7));
+      if (value.length === 8 && value[7] !== expected) {
+        throw new ValidationError("EAN-8 check digit is invalid.");
+      }
+      return value.slice(0, 7) + expected;
+    }
+
+    if (type === "UPCA") {
+      if (value.length !== 11 && value.length !== 12) {
+        throw new ValidationError("UPC-A requires 11 data digits or 12 digits including the check digit.");
+      }
+      const expected = calculateCheckDigit(value.slice(0, 11));
+      if (value.length === 12 && value[11] !== expected) {
+        throw new ValidationError("UPC-A check digit is invalid.");
+      }
+      return value.slice(0, 11) + expected;
+    }
+
+    if (type === "UPCE") {
+      return normalizeUpce(value).full;
+    }
+
+    if (type === "ITF14") {
+      if (value.length !== 13 && value.length !== 14) {
+        throw new ValidationError("ITF-14 requires 13 data digits or 14 digits including the check digit.");
+      }
+      const expected = calculateCheckDigit(value.slice(0, 13));
+      if (value.length === 14 && value[13] !== expected) {
+        throw new ValidationError("ITF-14 check digit is invalid.");
+      }
+      return value.slice(0, 13) + expected;
+    }
+
+    if (type === "ITF") {
+      if (value.length % 2 !== 0) {
+        throw new ValidationError("ITF requires an even number of digits.");
+      }
+      return value;
+    }
+
+    if (type === "PHARMA") {
+      const num = Number(value);
+      if (!(num >= 3 && num <= 131070)) {
+        throw new ValidationError("Pharmacode accepts values from 3 to 131070.");
+      }
+      return value;
+    }
+
+    if (type === "CODABAR") {
+      const upper = value.toUpperCase();
+      if (!/^([A-D][0-9$+\-./:]+[A-D]|[0-9$+\-./:]+)$/.test(upper)) {
+        throw new ValidationError(
+          "Codabar supports digits and $ + - . / : characters, optionally wrapped in start/stop letters A–D (e.g. A12345B)."
+        );
+      }
+      return "ABCD".includes(upper[0]) ? upper : `A${upper}A`;
+    }
+
+    return value;
+  }
+
+  function validateSkuPayload(payload) {
+    const sku = String(payload.sku == null ? "" : payload.sku).trim();
+    if (!/^\d{5,30}$/.test(sku)) {
+      throw new ValidationError("SKU must contain 5–30 digits.");
+    }
+    let remainder = sku.slice(4);
+    if (!remainder) {
+      throw new ValidationError("SKU must contain at least one digit after its first four digits.");
+    }
+
+    const isA = parseBool(payload.is_a, true);
+    let skuType = "A";
+    if (!isA) {
+      skuType = String(payload.sku_type == null ? "" : payload.sku_type).trim().toUpperCase();
+      if (skuType !== "A" && skuType !== "B") {
+        throw new ValidationError("Select SKU type A or B.");
+      }
+    }
+    if (skuType === "B") {
+      remainder = remainder.length > 1 ? remainder.slice(0, -1) + "2" : "2";
+    }
+
+    const dateCode = String(payload.date_code == null ? "" : payload.date_code).trim();
+    if (!/^\d{4}$/.test(dateCode)) {
+      throw new ValidationError("Date must contain exactly four digits in DDMM format.");
+    }
+    const day = Number(dateCode.slice(0, 2));
+    const month = Number(dateCode.slice(2, 4));
+    const maxDay = DAYS_IN_MONTH[month] || 0;
+    if (!(month >= 1 && month <= 12 && day >= 1 && day <= maxDay)) {
+      throw new ValidationError("Enter a valid DDMM date.");
+    }
+
+    const serial = String(payload.serial == null ? "" : payload.serial).trim();
+    if (!/^\d{7}$/.test(serial)) {
+      throw new ValidationError("Serial number must contain exactly seven digits.");
+    }
+    const serialNum = Number(serial);
+    if (!(serialNum >= 1 && serialNum <= 9999999)) {
+      throw new ValidationError("Serial number must be between 0000001 and 9999999.");
+    }
+
+    return {
+      original_sku: sku,
+      sku_type: skuType,
+      sku_remainder: remainder,
+      date_code: dateCode,
+      serial,
+      final_value: remainder + dateCode + serial
+    };
+  }
+
+  // --- 1D Barcode Encoders ---
+
+  function encodeCode128Symbols(text) {
+    const codes = [];
+    let i = 0;
+
+    function countDigitsFrom(pos) {
+      let n = 0;
+      while (pos + n < text.length && text[pos + n] >= "0" && text[pos + n] <= "9") n++;
+      return n;
+    }
+
+    const leadingDigits = countDigitsFrom(0);
+    let inC = leadingDigits >= 4 || (leadingDigits === text.length && leadingDigits >= 2 && leadingDigits % 2 === 0);
+    codes.push(inC ? 105 : 104); // Start C or Start B
+
+    while (i < text.length) {
+      if (inC) {
+        const dCount = countDigitsFrom(i);
+        if (dCount >= 2) {
+          codes.push(Number(text.slice(i, i + 2)));
+          i += 2;
+        } else {
+          codes.push(100); // Switch to Code B
+          inC = false;
+        }
+      } else {
+        const dCount = countDigitsFrom(i);
+        if (dCount >= 4 && (dCount % 2 === 0 || dCount >= 6)) {
+          if (dCount % 2 === 1) {
+            codes.push(text.charCodeAt(i) - 32);
+            i++;
+          }
+          codes.push(99); // Switch to Code C
+          inC = true;
+        } else {
+          codes.push(text.charCodeAt(i) - 32);
+          i++;
+        }
+      }
+    }
+
+    let checksum = codes[0];
+    for (let idx = 1; idx < codes.length; idx++) {
+      checksum += codes[idx] * idx;
+    }
+    codes.push(checksum % 103);
+    codes.push(106); // Stop
+    return codes;
+  }
+
+  function runsFromBits(bits) {
+    const runs = [];
+    for (let i = 0; i < bits.length; ) {
+      const bit = bits[i];
+      let len = 1;
+      while (i + len < bits.length && bits[i + len] === bit) len++;
+      runs.push({ bar: bit === "1", w: len });
+      i += len;
+    }
+    return runs;
+  }
+
+  function runsFromWidthsString(pattern) {
+    const runs = [];
+    for (let i = 0; i < pattern.length; i++) {
+      runs.push({ bar: i % 2 === 0, w: Number(pattern[i]) });
+    }
+    return runs;
+  }
+
+  function runsFromCode39(text) {
+    const full = `*${text}*`;
+    const runs = [];
+    for (let i = 0; i < full.length; i++) {
+      const pat = CODE39_PATTERNS[full[i]];
+      for (let j = 0; j < pat.length; j++) {
+        const ch = pat[j];
+        const isBar = ch === "b" || ch === "B";
+        const isWide = ch === "B" || ch === "S";
+        runs.push({ bar: isBar, w: isWide ? 2.5 : 1 });
+      }
+      if (i < full.length - 1) runs.push({ bar: false, w: 1 });
+    }
+    return runs;
+  }
+
+  function runsFromItf(digits) {
+    const runs = [
+      { bar: true, w: 1 }, { bar: false, w: 1 },
+      { bar: true, w: 1 }, { bar: false, w: 1 }
+    ];
+    for (let i = 0; i < digits.length; i += 2) {
+      const bars = ITF_WEIGHTS[digits[i]];
+      const spaces = ITF_WEIGHTS[digits[i + 1]];
+      for (let j = 0; j < 5; j++) {
+        runs.push({ bar: true, w: bars[j] === "W" ? 2.5 : 1 });
+        runs.push({ bar: false, w: spaces[j] === "W" ? 2.5 : 1 });
+      }
+    }
+    runs.push({ bar: true, w: 2.5 }, { bar: false, w: 1 }, { bar: true, w: 1 });
+    return runs;
+  }
+
+  function msiCheckDigit(digits) {
+    let odd = "";
+    let evenSum = 0;
+    for (let i = digits.length - 1, pos = 0; i >= 0; i--, pos++) {
+      if (pos % 2 === 0) odd = digits[i] + odd;
+      else evenSum += Number(digits[i]);
+    }
+    const doubled = String(BigInt(odd || "0") * 2n);
+    let sum = evenSum;
+    for (const ch of doubled) sum += Number(ch);
+    return String((10 - (sum % 10)) % 10);
+  }
+
+  function runsFromMsi(digits) {
+    const full = digits + msiCheckDigit(digits);
+    let bits = "110"; // start
+    for (const d of full) {
+      const val = Number(d);
+      for (let b = 3; b >= 0; b--) {
+        bits += ((val >> b) & 1) ? "110" : "100";
+      }
+    }
+    bits += "1001"; // stop
+    return runsFromBits(bits);
+  }
+
+  function pharmacodeWidths(num) {
+    let n = Number(num);
+    const widths = [];
+    while (n > 0) {
+      const rem = n % 3;
+      if (rem === 0) {
+        widths.push(2);
+        n = (n - 3) / 3;
+      } else if (rem === 1) {
+        widths.push(1);
+        n = (n - 1) / 3;
+      } else {
+        widths.push(2);
+        n = (n - 2) / 3;
+      }
+    }
+    return widths.reverse();
+  }
+
+  function runsFromPharmacode(digits) {
+    const widths = pharmacodeWidths(digits);
+    const runs = [];
+    for (let i = 0; i < widths.length; i++) {
+      runs.push({ bar: true, w: widths[i] });
+      if (i < widths.length - 1) runs.push({ bar: false, w: 1 });
+    }
+    return runs;
+  }
+
+  function runsFromCodabar(text) {
+    const runs = [];
+    for (let i = 0; i < text.length; i++) {
+      const pat = CODABAR_PATTERNS[text[i]];
+      for (let j = 0; j < pat.length; j++) {
+        const ch = pat[j];
+        const isBar = ch === "b" || ch === "B";
+        const isWide = ch === "B" || ch === "S";
+        runs.push({ bar: isBar, w: isWide ? 2.5 : 1 });
+      }
+      if (i < text.length - 1) runs.push({ bar: false, w: 1 });
+    }
+    return runs;
+  }
+
+  function buildLinearScene(runs, humanText, barWidth, barHeight, fg, bg, showText, options) {
+    const opts = options || {};
+    const module = Math.max(0.45, barWidth * 0.45);
+    const totalModules = runs.reduce((acc, r) => acc + r.w, 0);
+    const quiet = (opts.quietModules || 10) * module;
+    const padX = 8;
+    const padTop = 8;
+    const textArea = showText ? 14 : 0;
+    const padBottom = 8;
+    const bearerPad = opts.bearerBox ? module * 3.5 : 0;
+    const bearerStroke = opts.bearerBox ? Math.max(2, module * 2.5) : 0;
+
+    const innerW = totalModules * module + quiet * 2;
+    const width = innerW + (padX + bearerPad) * 2;
+    const height = barHeight + textArea + padTop + padBottom + bearerPad * 2;
+    const rects = [];
+    const boxes = [];
+    const texts = [];
+
+    let x = padX + bearerPad + quiet;
+    const barY = padTop + bearerPad;
+    for (const run of runs) {
+      const w = run.w * module;
+      if (run.bar) {
+        rects.push({ x, y: barY, w, h: barHeight });
+      }
+      x += w;
+    }
+
+    if (opts.bearerBox) {
+      boxes.push({
+        x: padX + bearerStroke / 2,
+        y: padTop + bearerStroke / 2,
+        w: width - padX * 2 - bearerStroke,
+        h: barHeight + bearerPad * 2 - bearerStroke,
+        strokeWidth: bearerStroke
+      });
+    }
+
+    if (showText && humanText) {
+      texts.push({
+        x: width / 2,
+        y: barY + barHeight + bearerPad + 11,
+        text: humanText,
+        fontSize: 9,
+        anchor: "middle"
+      });
+    }
+
+    return { width, height, fg, bg, rects, boxes, texts };
+  }
+
+  function buildEanUpcScene(kind, value, barWidth, barHeight, fg, bg, showText) {
+    const module = Math.max(0.55, barWidth * 0.5);
+    let bits = "";
+    let guardRanges = [];
+    let labelGroups = [];
+
+    if (kind === "EAN13") {
+      const parity = EAN13_PARITY[Number(value[0])];
+      bits += "101";
+      guardRanges.push([0, 3]);
+      for (let i = 0; i < 6; i++) {
+        bits += (parity[i] === "L" ? L_PATTERNS : G_PATTERNS)[value[i + 1]];
+      }
+      guardRanges.push([bits.length, bits.length + 5]);
+      bits += "01010";
+      for (let i = 7; i < 13; i++) {
+        bits += R_PATTERNS[value[i]];
+      }
+      guardRanges.push([bits.length, bits.length + 3]);
+      bits += "101";
+      labelGroups = [
+        { text: value[0], moduleX: -5 },
+        { text: value.slice(1, 7), moduleX: 24 },
+        { text: value.slice(7, 13), moduleX: 71 }
+      ];
+    } else if (kind === "EAN8") {
+      bits += "101";
+      guardRanges.push([0, 3]);
+      for (let i = 0; i < 4; i++) bits += L_PATTERNS[value[i]];
+      guardRanges.push([bits.length, bits.length + 5]);
+      bits += "01010";
+      for (let i = 4; i < 8; i++) bits += R_PATTERNS[value[i]];
+      guardRanges.push([bits.length, bits.length + 3]);
+      bits += "101";
+      labelGroups = [
+        { text: value.slice(0, 4), moduleX: 17 },
+        { text: value.slice(4, 8), moduleX: 50 }
+      ];
+    } else if (kind === "UPCA") {
+      bits += "101";
+      guardRanges.push([0, 10]); // start + first digit guard
+      for (let i = 0; i < 6; i++) bits += L_PATTERNS[value[i]];
+      guardRanges.push([bits.length, bits.length + 5]);
+      bits += "01010";
+      for (let i = 6; i < 12; i++) bits += R_PATTERNS[value[i]];
+      guardRanges.push([bits.length - 7, bits.length + 3]); // last digit + end guard
+      bits += "101";
+      labelGroups = [
+        { text: value[0], moduleX: -5 },
+        { text: value.slice(1, 6), moduleX: 27.5 },
+        { text: value.slice(6, 11), moduleX: 67.5 },
+        { text: value[11], moduleX: 100 }
+      ];
+    } else {
+      // UPCE
+      const { numberSystem, six, check } = normalizeUpce(value);
+      let parity = UPCE0_PARITY[Number(check)];
+      if (numberSystem === "1") {
+        parity = parity.split("").map(c => (c === "G" ? "L" : "G")).join("");
+      }
+      bits += "101";
+      guardRanges.push([0, 3]);
+      for (let i = 0; i < 6; i++) {
+        bits += (parity[i] === "L" ? L_PATTERNS : G_PATTERNS)[six[i]];
+      }
+      guardRanges.push([bits.length, bits.length + 6]);
+      bits += "010101";
+      labelGroups = [
+        { text: numberSystem, moduleX: -5 },
+        { text: six, moduleX: 24 },
+        { text: check, moduleX: 56 }
+      ];
+    }
+
+    function isGuard(idx) {
+      return guardRanges.some(([start, end]) => idx >= start && idx < end);
+    }
+
+    const leftQuiet = 11 * module;
+    const rightQuiet = 11 * module;
+    const padX = 8;
+    const padTop = 8;
+    const guardExtra = showText ? 5 : 0;
+    const textArea = showText ? 14 : 0;
+    const padBottom = 8;
+    const width = bits.length * module + leftQuiet + rightQuiet + padX * 2;
+    const height = barHeight + textArea + padTop + padBottom;
+    const startX = padX + leftQuiet;
+    const rects = [];
+    const texts = [];
+
+    for (let i = 0; i < bits.length; ) {
+      if (bits[i] !== "1") {
+        i++;
+        continue;
+      }
+      const guard = isGuard(i);
+      let len = 1;
+      while (i + len < bits.length && bits[i + len] === "1" && isGuard(i + len) === guard) {
+        len++;
+      }
+      rects.push({
+        x: startX + i * module,
+        y: padTop,
+        w: len * module,
+        h: barHeight + (guard ? guardExtra : 0)
+      });
+      i += len;
+    }
+
+    if (showText) {
+      for (const grp of labelGroups) {
+        texts.push({
+          x: startX + grp.moduleX * module,
+          y: padTop + barHeight + 11,
+          text: grp.text,
+          fontSize: 9,
+          anchor: "middle"
+        });
+      }
+    }
+
+    return { width, height, fg, bg, rects, boxes: [], texts };
+  }
+
+  function buildBarcodeScene(data, kind, barWidth, barHeight, fg, bg, showText) {
+    if (["EAN13", "EAN8", "UPCA", "UPCE"].includes(kind)) {
+      return buildEanUpcScene(kind, data, barWidth, barHeight, fg, bg, showText);
+    }
+    if (kind === "CODE128") {
+      const symbols = encodeCode128Symbols(data);
+      const runs = [];
+      for (const sym of symbols) {
+        runs.push(...runsFromWidthsString(CODE128_PATTERNS[sym]));
+      }
+      return buildLinearScene(runs, data, barWidth, barHeight, fg, bg, showText);
+    }
+    if (kind === "CODE39") {
+      return buildLinearScene(runsFromCode39(data), data, barWidth, barHeight, fg, bg, showText);
+    }
+    if (kind === "ITF14") {
+      return buildLinearScene(runsFromItf(data), data, barWidth, barHeight, fg, bg, showText, { bearerBox: true });
+    }
+    if (kind === "ITF") {
+      return buildLinearScene(runsFromItf(data), data, barWidth, barHeight, fg, bg, showText);
+    }
+    if (kind === "MSI") {
+      return buildLinearScene(runsFromMsi(data), data, barWidth, barHeight, fg, bg, showText);
+    }
+    if (kind === "PHARMA") {
+      return buildLinearScene(runsFromPharmacode(data), data, barWidth * 2.2, barHeight, fg, bg, showText);
+    }
+    if (kind === "CODABAR") {
+      return buildLinearScene(runsFromCodabar(data), data, barWidth, barHeight, fg, bg, showText);
+    }
+    throw new ValidationError("Select a supported barcode type.");
+  }
+
+  function buildQrScene(data, fg, bg, boxSizeRaw, borderRaw, errorCorrection) {
+    const level = String(errorCorrection || "M").toUpperCase();
+    if (!["L", "M", "Q", "H"].includes(level)) {
+      throw new ValidationError("Select a valid QR error-correction level.");
+    }
+    if (typeof boxSizeRaw === "boolean" || typeof borderRaw === "boolean") {
+      throw new ValidationError("QR size and border must be whole numbers.");
+    }
+    const boxSize = Number(boxSizeRaw);
+    const border = Number(borderRaw);
+    if (!Number.isInteger(boxSize) || !Number.isInteger(border)) {
+      throw new ValidationError("QR size and border must be whole numbers.");
+    }
+    if (!(boxSize >= 2 && boxSize <= 20)) {
+      throw new ValidationError("QR size must be between 2 and 20.");
+    }
+    if (!(border >= 1 && border <= 10)) {
+      throw new ValidationError("QR border must be between 1 and 10.");
+    }
+
+    let encoded;
+    try {
+      encoded = CodeMarkQR.encode(data, level);
+    } catch (err) {
+      if (err && /code length overflow/i.test(String(err.message))) {
+        throw new ValidationError("QR data is too long for the selected error-correction level.");
+      }
+      throw err;
+    }
+
+    const totalModules = encoded.moduleCount + border * 2;
+    const size = Math.min(Math.max(totalModules * (boxSize * 0.5), totalModules), 720);
+    const cell = size / totalModules;
+    const rects = [];
+
+    for (let r = 0; r < encoded.moduleCount; r++) {
+      const row = encoded.modules[r];
+      let c = 0;
+      while (c < encoded.moduleCount) {
+        if (!row[c]) {
+          c++;
+          continue;
+        }
+        let span = 1;
+        while (c + span < encoded.moduleCount && row[c + span]) span++;
+        rects.push({
+          x: (c + border) * cell,
+          y: (r + border) * cell,
+          w: span * cell,
+          h: cell
+        });
+        c += span;
+      }
+    }
+
+    return { width: size, height: size, fg, bg, rects, boxes: [], texts: [] };
+  }
+
+  // --- Exporters (SVG, Vector PDF 1.4, High-DPI PNG) ---
+
+  function escapeXml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function toBase64Bytes(bytes) {
+    if (typeof Buffer !== "undefined") {
+      return Buffer.from(bytes).toString("base64");
+    }
+    let binary = "";
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  }
+
+  function stringToUtf8Bytes(str) {
+    if (typeof TextEncoder !== "undefined") {
+      return new TextEncoder().encode(str);
+    }
+    return Buffer.from(str, "utf8");
+  }
+
+  function fmt(n) {
+    return Number(n.toFixed(3));
+  }
+
+  function sceneToSvgString(scene) {
+    const w = fmt(scene.width);
+    const h = fmt(scene.height);
+    const parts = [
+      `<?xml version="1.0" encoding="UTF-8"?>`,
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`,
+      `<rect x="0" y="0" width="${w}" height="${h}" fill="#${scene.bg}"/>`
+    ];
+    for (const r of scene.rects) {
+      parts.push(`<rect x="${fmt(r.x)}" y="${fmt(r.y)}" width="${fmt(r.w)}" height="${fmt(r.h)}" fill="#${scene.fg}"/>`);
+    }
+    for (const b of scene.boxes) {
+      parts.push(
+        `<rect x="${fmt(b.x)}" y="${fmt(b.y)}" width="${fmt(b.w)}" height="${fmt(b.h)}" fill="none" stroke="#${scene.fg}" stroke-width="${fmt(b.strokeWidth)}"/>`
+      );
+    }
+    for (const t of scene.texts) {
+      parts.push(
+        `<text x="${fmt(t.x)}" y="${fmt(t.y)}" fill="#${scene.fg}" font-family="Helvetica, Arial, sans-serif" font-size="${fmt(t.fontSize)}" text-anchor="${t.anchor || "middle"}">${escapeXml(t.text)}</text>`
+      );
+    }
+    parts.push("</svg>");
+    return parts.join("\n");
+  }
+
+  function sceneToSvgDataUri(scene) {
+    const svg = sceneToSvgString(scene);
+    return "data:image/svg+xml;base64," + toBase64Bytes(stringToUtf8Bytes(svg));
+  }
+
+  function hexToPdfRgb(hex) {
+    const r = (parseInt(hex.slice(0, 2), 16) / 255).toFixed(4);
+    const g = (parseInt(hex.slice(2, 4), 16) / 255).toFixed(4);
+    const b = (parseInt(hex.slice(4, 6), 16) / 255).toFixed(4);
+    return `${r} ${g} ${b}`;
+  }
+
+  function escapePdfString(str) {
+    return String(str).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+  }
+
+  function approxHelveticaWidth(text, fontSize) {
+    let units = 0;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (ch === " ") units += 278;
+      else if (".,:;'|!ilI".includes(ch)) units += 278;
+      else if ("fjt()[]".includes(ch)) units += 333;
+      else if ("mwMW".includes(ch)) units += 833;
+      else if (ch >= "0" && ch <= "9") units += 556;
+      else if (ch >= "A" && ch <= "Z") units += 667;
+      else units += 556;
+    }
+    return (units / 1000) * fontSize;
+  }
+
+  function sceneToPdfBytes(scene) {
+    const w = fmt(scene.width);
+    const h = fmt(scene.height);
+    const fgRgb = hexToPdfRgb(scene.fg);
+    const bgRgb = hexToPdfRgb(scene.bg);
+    const ops = [];
+
+    // Background rectangle
+    ops.push(`${bgRgb} rg 0 0 ${w} ${h} re f`);
+
+    // Bars / QR modules (PDF y-axis is bottom-up)
+    ops.push(`${fgRgb} rg`);
+    for (const r of scene.rects) {
+      const py = fmt(scene.height - r.y - r.h);
+      ops.push(`${fmt(r.x)} ${py} ${fmt(r.w)} ${fmt(r.h)} re f`);
+    }
+
+    // Stroked boxes (e.g. ITF-14 bearer box)
+    if (scene.boxes.length > 0) {
+      ops.push(`${fgRgb} RG`);
+      for (const b of scene.boxes) {
+        const py = fmt(scene.height - b.y - b.h);
+        ops.push(`${fmt(b.strokeWidth)} w ${fmt(b.x)} ${py} ${fmt(b.w)} ${fmt(b.h)} re S`);
+      }
+    }
+
+    // Human-readable text
+    for (const t of scene.texts) {
+      const textWidth = approxHelveticaWidth(t.text, t.fontSize);
+      const tx = t.anchor === "middle" ? fmt(t.x - textWidth / 2) : fmt(t.x);
+      const ty = fmt(scene.height - t.y);
+      ops.push(`BT /F1 ${fmt(t.fontSize)} Tf ${tx} ${ty} Td (${escapePdfString(t.text)}) Tj ET`);
+    }
+
+    const stream = ops.join("\n") + "\n";
+    const objects = [
+      "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+      "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
+      `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${w} ${h}] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`,
+      "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
+      `5 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}endstream\nendobj\n`
+    ];
+
+    let pdf = "%PDF-1.4\n";
+    const offsets = [0];
+    for (const obj of objects) {
+      offsets.push(pdf.length);
+      pdf += obj;
+    }
+    const xrefPos = pdf.length;
+    pdf += `xref\n0 ${objects.length + 1}\n`;
+    pdf += "0000000000 65535 f \n";
+    for (let i = 1; i < offsets.length; i++) {
+      pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+    }
+    pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`;
+    return stringToUtf8Bytes(pdf);
+  }
+
+  function sceneToPdfDataUri(scene) {
+    return "data:application/pdf;base64," + toBase64Bytes(sceneToPdfBytes(scene));
+  }
+
+  function sceneToPngDataUri(scene, canvasFactory) {
+    const scale = 300 / 72;
+    const pixelW = Math.max(1, Math.round(scene.width * scale));
+    const pixelH = Math.max(1, Math.round(scene.height * scale));
+    const createCanvas = canvasFactory || (() => {
+      if (typeof document === "undefined") {
+        throw new Error("Canvas is unavailable in this environment.");
+      }
+      return document.createElement("canvas");
+    });
+
+    const canvas = createCanvas(pixelW, pixelH);
+    canvas.width = pixelW;
+    canvas.height = pixelH;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = `#${scene.bg}`;
+    ctx.fillRect(0, 0, scene.width, scene.height);
+
+    ctx.fillStyle = `#${scene.fg}`;
+    for (const r of scene.rects) {
+      ctx.fillRect(r.x, r.y, r.w, r.h);
+    }
+
+    if (scene.boxes.length > 0) {
+      ctx.strokeStyle = `#${scene.fg}`;
+      for (const b of scene.boxes) {
+        ctx.lineWidth = b.strokeWidth;
+        ctx.strokeRect(b.x, b.y, b.w, b.h);
+      }
+    }
+
+    if (scene.texts.length > 0) {
+      ctx.fillStyle = `#${scene.fg}`;
+      ctx.textBaseline = "alphabetic";
+      for (const t of scene.texts) {
+        ctx.font = `${t.fontSize}px Helvetica, Arial, sans-serif`;
+        ctx.textAlign = t.anchor === "middle" ? "center" : "left";
+        ctx.fillText(t.text, t.x, t.y);
+      }
+    }
+
+    return canvas.toDataURL("image/png");
+  }
+
+  function randomToken() {
+    if (typeof crypto !== "undefined" && crypto.getRandomValues) {
+      const buf = new Uint8Array(12);
+      crypto.getRandomValues(buf);
+      return Array.from(buf, b => b.toString(16).padStart(2, "0")).join("");
+    }
+    return Date.now().toString(16) + Math.random().toString(16).slice(2, 10);
+  }
+
+  function generateScene(payload) {
+    const mode = String(payload.mode || "").toLowerCase();
+    const fg = cleanColor(payload.foreground, "172127");
+    const bg = cleanColor(payload.background, "FFFFFF");
+    if (fg === bg) {
+      throw new ValidationError("Foreground and background colours must be different.");
+    }
+
+    if (mode === "qr") {
+      const data = String(payload.data == null ? "" : payload.data).trim();
+      if (!data) throw new ValidationError("Enter data to encode.");
+      if (data.length > 4000) {
+        throw new ValidationError("QR data is too long (maximum 4,000 characters).");
+      }
+      const scene = buildQrScene(
+        data,
+        fg,
+        bg,
+        payload.box_size === undefined ? 8 : payload.box_size,
+        payload.border === undefined ? 4 : payload.border,
+        payload.error_correction || "M"
+      );
+      return { mode, encoded: data, barcode_type: "QR Code", scene, details: {} };
+    }
+
+    if (mode === "barcode") {
+      const kind = String(payload.barcode_type || "CODE128").toUpperCase();
+      const data = validateBarcode(payload.data, kind);
+      const dims = validateDimensions(
+        payload.bar_width === undefined ? 4 : payload.bar_width,
+        payload.bar_height === undefined ? 80 : payload.bar_height
+      );
+      const showText = parseBool(payload.show_text, true);
+      const scene = buildBarcodeScene(data, kind, dims.width, dims.height, fg, bg, showText);
+      return { mode, encoded: data, barcode_type: kind, scene, details: {} };
+    }
+
+    if (mode === "sku") {
+      const skuData = validateSkuPayload(payload);
+      const kind = String(payload.barcode_type || "CODE128").toUpperCase();
+      const dims = validateDimensions(
+        payload.bar_width === undefined ? 4 : payload.bar_width,
+        payload.bar_height === undefined ? 80 : payload.bar_height
+      );
+      const showText = parseBool(payload.show_text, true);
+      const finalValue = validateBarcode(skuData.final_value, kind);
+      const scene = buildBarcodeScene(finalValue, kind, dims.width, dims.height, fg, bg, showText);
+      return {
+        mode,
+        encoded: finalValue,
+        barcode_type: kind,
+        scene,
+        details: {
+          original_sku: skuData.original_sku,
+          sku_type: skuData.sku_type,
+          sku_remainder: skuData.sku_remainder,
+          date_code: skuData.date_code,
+          serial: skuData.serial
+        }
+      };
+    }
+
+    throw new ValidationError("Choose QR Code, Barcode, or SKU Barcode mode.");
+  }
+
+  function generateCode(payload, options) {
+    const opts = options || {};
+    const built = generateScene(payload);
+    const png = sceneToPngDataUri(built.scene, opts.canvasFactory);
+    const svg = sceneToSvgDataUri(built.scene);
+    const pdf = sceneToPdfDataUri(built.scene);
+
+    return {
+      token: randomToken(),
+      mode: built.mode,
+      encoded: built.encoded,
+      barcode_type: built.barcode_type,
+      preview: png,
+      downloads: { png, svg, pdf },
+      details: built.details
+    };
+  }
+
+  return {
+    ValidationError,
+    parseBool,
+    calculateCheckDigit,
+    normalizeUpce,
+    cleanColor,
+    validateDimensions,
+    validateBarcode,
+    validateSkuPayload,
+    generateScene,
+    generateCode,
+    sceneToSvgString,
+    sceneToSvgDataUri,
+    sceneToPdfBytes,
+    sceneToPdfDataUri,
+    sceneToPngDataUri
+  };
+});
+  </script>
+  <script>
+const $ = (id) => document.getElementById(id);
+let activeMode = "qr";
+let latestResult = null;
+// In-memory-only session serial counter (nothing is saved to disk, cookies, or localStorage).
+let nextSerialNumber = 1;
+
+function formatSerial(num) {
+  return String(num).padStart(7, "0");
+}
+
+function setMode(mode) {
+  activeMode = mode;
+  document.querySelectorAll(".tab").forEach(btn => btn.classList.toggle("active", btn.dataset.mode === mode));
+  document.querySelectorAll(".mode-panel[data-panel]").forEach(panel => panel.classList.toggle("hidden", panel.dataset.panel !== mode));
+  const isQr = mode === "qr";
+  $("skuType").required = mode === "sku";
+  $("barcodeDimensions").classList.toggle("hidden", isQr);
+  $("showTextRow").classList.toggle("hidden", isQr);
+  $("barWidth").disabled = isQr;
+  $("barHeight").disabled = isQr;
+  document.querySelector(".common-settings").classList.remove("hidden");
+  $("downloads").hidden = !latestResult;
+  showStatus("");
+}
+document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => setMode(btn.dataset.mode)));
+
+function localDDMM() {
+  const d = new Date();
+  return String(d.getDate()).padStart(2, "0") + String(d.getMonth() + 1).padStart(2, "0");
+}
+$("dateCode").value = localDDMM();
+$("serial").value = formatSerial(nextSerialNumber);
+
+function updateFormula() {
+  const sku = $("skuInput").value.trim();
+  const date = $("dateCode").value.trim() || "DDMM";
+  const serial = $("serial").value.trim() || "0000001";
+  let remainder = sku.length > 4 ? sku.slice(4) : "SKU after first 4 digits";
+  const type = $("skuType").value;
+  if (type === "B" && /^\d+$/.test(remainder)) remainder = remainder.slice(0, -1) + "2";
+  $("skuFormula").textContent = `${remainder} + ${date} + ${serial}`;
+}
+
+// Restrict SKU, DDMM date and serial fields to digits only.
+["skuInput", "dateCode", "serial"].forEach((id) => {
+  const field = $(id);
+  field.addEventListener("input", () => {
+    field.value = field.value.replace(/\D/g, "");
+    updateFormula();
+  });
+  field.addEventListener("keydown", (event) => {
+    const allowed = ["Backspace", "Delete", "Tab", "Enter", "ArrowLeft", "ArrowRight", "Home", "End"];
+    if (allowed.includes(event.key) || event.ctrlKey || event.metaKey) return;
+    if (!/^[0-9]$/.test(event.key)) event.preventDefault();
+  });
+});
+
+$("skuType").addEventListener("change", updateFormula);
+
+$("themeToggle").addEventListener("click", () => {
+  document.body.classList.toggle("light");
+  $("themeToggle").textContent = document.body.classList.contains("light") ? "☾ Dark" : "☼ Light";
+});
+
+function showStatus(message, isError = false) {
+  $("status").textContent = message;
+  $("status").classList.toggle("error", isError);
+}
+
+function payloadForMode() {
+  const common = {
+    foreground: $("foreground").value,
+    background: $("background").value,
+    bar_width: $("barWidth").value,
+    bar_height: $("barHeight").value,
+    show_text: $("showText").checked
+  };
+  if (activeMode === "qr") return {
+    foreground: common.foreground,
+    background: common.background,
+    mode: "qr",
+    data: $("qrData").value,
+    error_correction: $("qrError").value,
+    box_size: Number($("qrSize").value)
+  };
+  if (activeMode === "barcode") return {
+    ...common,
+    mode: "barcode",
+    data: $("barcodeData").value,
+    barcode_type: $("barcodeType").value
+  };
+  return {
+    ...common,
+    mode: "sku",
+    sku: $("skuInput").value,
+    is_a: false,
+    sku_type: $("skuType").value,
+    date_code: $("dateCode").value,
+    serial: $("serial").value,
+    barcode_type: $("skuBarcodeType").value
+  };
+}
+
+$("generatorForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const button = $("generateBtn");
+  button.disabled = true;
+  showStatus("Generating…");
+  try {
+    const result = window.CodeMarkEngine.generateCode(payloadForMode());
+    latestResult = result;
+    $("previewStage").innerHTML = "";
+    const image = document.createElement("img");
+    image.src = result.preview;
+    image.alt = "Generated " + result.barcode_type;
+    $("previewStage").appendChild(image);
+    $("encodedValue").textContent = result.encoded;
+    $("codeCount").textContent = "1 code";
+    const baseName = `codemark-${result.token}`;
+    $("pngDownload").href = result.downloads.png;
+    $("pngDownload").download = `${baseName}.png`;
+    $("svgDownload").href = result.downloads.svg;
+    $("svgDownload").download = `${baseName}.svg`;
+    $("pdfDownload").href = result.downloads.pdf;
+    $("pdfDownload").download = `${baseName}.pdf`;
+    $("downloads").hidden = false;
+    $("copyValue").disabled = false;
+    if (activeMode === "sku") {
+      nextSerialNumber = (nextSerialNumber % 9999999) + 1;
+      $("serial").value = formatSerial(nextSerialNumber);
+      updateFormula();
+    }
+    showStatus("Code generated successfully.");
+  } catch (error) {
+    showStatus(error.message || "Generation failed.", true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.select();
+  const ok = document.execCommand("copy");
+  document.body.removeChild(textarea);
+  if (!ok) throw new Error("Copy failed.");
+}
+
+$("copyValue").addEventListener("click", async () => {
+  if (!latestResult) return;
+  try {
+    await copyText(latestResult.encoded);
+    showStatus("Encoded value copied.");
+  } catch {
+    showStatus("Could not copy to clipboard.", true);
+  }
+});
+
+$("generatorForm").addEventListener("reset", () => {
+  setTimeout(() => {
+    showStatus("");
+    $("dateCode").value = localDDMM();
+    $("serial").value = formatSerial(nextSerialNumber);
+    $("skuType").value = "";
+    $("previewStage").innerHTML = '<div class="empty-state">Your generated code will appear here.</div>';
+    $("encodedValue").textContent = "—";
+    $("codeCount").textContent = "0 codes";
+    $("downloads").hidden = true;
+    ["pngDownload", "svgDownload", "pdfDownload"].forEach((id) => {
+      $(id).removeAttribute("href");
+      $(id).removeAttribute("download");
+    });
+    $("copyValue").disabled = true;
+    latestResult = null;
+    updateFormula();
+  }, 0);
+});
+
+setMode(activeMode);
+updateFormula();
+  </script>
+</body>
+</html>
+
