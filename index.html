@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeMark — QR & Barcode Studio</title>
+  <link rel="stylesheet" href="./static/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span>CodeMark</span><small>QR & barcode studio</small></div>
+    <div class="header-actions"><span class="format-pill"><i></i> PNG · SVG · PDF</span><button id="themeToggle" class="theme-btn" type="button">☼ Light</button></div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel editor">
+      <div class="section-heading"><div><h2>Create codes</h2><p>Generate QR codes or industry barcodes directly in your browser, then download as PNG, SVG, or PDF.</p></div></div>
+      <nav class="tabs" aria-label="Generation mode">
+        <button class="tab active" type="button" data-mode="qr">QR Code</button>
+        <button class="tab" type="button" data-mode="barcode">Barcode</button>
+        <button class="tab" type="button" data-mode="sku">Generate from SKU</button>
+      </nav>
+
+      <form id="generatorForm">
+        <div class="mode-panel" data-panel="qr">
+          <label for="qrData">Data</label>
+          <textarea id="qrData" placeholder="Enter text, URL, or other QR data"></textarea>
+          <div class="field-grid">
+            <div><label for="qrError">Error correction</label><select id="qrError"><option value="M">Medium</option><option value="L">Low</option><option value="Q">Quartile</option><option value="H">High</option></select></div>
+            <div><label for="qrSize">QR size</label><input id="qrSize" type="number" min="2" max="20" value="8"></div>
+          </div>
+        </div>
+
+        <div class="mode-panel hidden" data-panel="barcode">
+          <label for="barcodeData">Data</label>
+          <textarea id="barcodeData" placeholder="Enter the value to encode"></textarea>
+          <label for="barcodeType">Barcode type</label>
+          <select id="barcodeType">
+            <option value="CODE128">CODE128 — general purpose</option>
+            <option value="CODE39">CODE39 — alphanumeric</option>
+            <option value="EAN13">EAN-13 — retail (12–13 digits)</option>
+            <option value="EAN8">EAN-8 — short retail (7–8 digits)</option>
+            <option value="UPCA">UPC-A — North America (11–12 digits)</option>
+            <option value="UPCE">UPC-E — compact UPC (6–8 digits)</option>
+            <option value="ITF14">ITF-14 — shipping cartons (13–14 digits)</option>
+            <option value="ITF">ITF — interleaved 2 of 5 (even digits)</option>
+            <option value="MSI">MSI — inventory</option>
+            <option value="PHARMA">Pharmacode — pharma packaging</option>
+            <option value="CODABAR">Codabar — libraries / blood banks</option>
+          </select>
+        </div>
+
+        <div class="mode-panel hidden" data-panel="sku">
+          <label for="skuInput">SKU code</label>
+          <input id="skuInput" type="text" maxlength="30" inputmode="numeric" placeholder="e.g. 42420039844291">
+          <div id="skuTypeWrap">
+            <label for="skuType">SKU type</label>
+            <select id="skuType"><option value="">Select SKU type</option><option value="A">A</option><option value="B">B</option></select>
+          </div>
+          <div class="field-grid">
+            <div><label for="dateCode">Date (DDMM)</label><input id="dateCode" type="text" maxlength="4" inputmode="numeric"></div>
+            <div><label for="serial">Serial number (7 digits)</label><input id="serial" type="text" maxlength="7" inputmode="numeric" value="0000001"></div>
+          </div>
+          <label for="skuBarcodeType">Output barcode type</label>
+          <select id="skuBarcodeType">
+            <option value="CODE128">CODE128 — general purpose</option>
+            <option value="CODE39">CODE39 — alphanumeric</option>
+            <option value="ITF">ITF — interleaved 2 of 5</option>
+            <option value="MSI">MSI — inventory</option>
+          </select>
+          <p class="hint">Processing: remove the first four SKU digits, apply the selected SKU rule, then append date and serial.</p>
+          <div class="formula" id="skuFormula">Final value will appear after generation.</div>
+        </div>
+
+        <div class="mode-panel common-settings">
+          <div id="barcodeDimensions" class="field-grid">
+            <div><label for="barWidth">Bar width / scale</label><input id="barWidth" type="number" min="0.5" max="5" step="0.1" value="4"></div>
+            <div><label for="barHeight">Bar height</label><input id="barHeight" type="number" min="10" max="500" value="80"></div>
+          </div>
+          <div class="field-grid color-grid">
+            <label class="color-field"><span>Foreground</span><input id="foreground" type="color" value="#172127"></label>
+            <label class="color-field"><span>Background</span><input id="background" type="color" value="#FFFFFF"></label>
+          </div>
+          <label id="showTextRow" class="check-row"><input id="showText" type="checkbox" checked><span>Show human-readable text under barcode</span></label>
+        </div>
+
+        <div class="actions"><button class="primary" type="submit" id="generateBtn">Generate</button><button class="secondary" type="reset" id="clearBtn">Clear</button></div>
+      </form>
+      <div class="downloads" id="downloads" hidden>
+        <a id="pngDownload" class="download-btn">Download PNG</a>
+        <a id="svgDownload" class="download-btn">Download SVG</a>
+        <a id="pdfDownload" class="download-btn">Download PDF</a>
+      </div>
+      <div id="status" class="status" role="status"></div>
+    </section>
+
+    <section class="panel preview-panel">
+      <div class="preview-heading"><div><h2>Preview</h2><p>Codes render here ready to scan or export. Nothing is saved.</p></div><span id="codeCount">0 codes</span></div>
+      <div class="preview-stage" id="previewStage"><div class="empty-state">Your generated code will appear here.</div></div>
+      <div class="encoded-block"><span>Encoded data</span><code id="encodedValue">—</code><button id="copyValue" class="copy-btn" type="button" disabled>Copy</button></div>
+      <p class="hint">Supports QR plus CODE128, CODE39, EAN, UPC, ITF, MSI, Pharmacode, and Codabar.</p>
+    </section>
+  </main>
+  <script src="./static/js/qr-encoder.js"></script>
+  <script src="./static/js/barcode-engine.js"></script>
+  <script src="./static/js/app.js"></script>
+</body>
+</html>
+
